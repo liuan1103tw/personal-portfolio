@@ -136,12 +136,12 @@ article p { color: #d1dce8; }
 /* 從核准的設計稿取各圖的顯示範圍，作品示意圖可換成 img。 */
 .art { display: block; background: url("assets/design-preview.png") no-repeat; }
 .avatar {
+  display: block;
   width: min(100%, 12rem);
   aspect-ratio: 1;
   margin: 0 auto 1rem;
   border-radius: 50%;
-  background-size: 1001.2% auto;
-  background-position: 21.4% 27%;
+  background: url("assets/avatar.png") right top / 137% auto no-repeat;
 }
 .keyboard {
   aspect-ratio: 214 / 134;
