@@ -62,17 +62,30 @@ section:target h2, #contact:target .email { color: var(--mint); }
 .email { overflow-wrap: anywhere; font-size: 1.1rem; }
 #skills { padding-top: 1.35rem; }
 ul, ol { padding: 0; list-style: none; }
-.skills li { margin-top: 1rem; color: #d3dfec; }
-.skills strong {
-  display: block;
-  width: fit-content;
-  background: #21474e;
-  color: #c4fff0;
-  padding: .1em .5em;
-  margin-bottom: .25rem;
-  border-radius: 5px;
-  font-size: 1.24rem;
+.skill-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: .65rem .85rem;
+  max-width: 15rem;
+  margin: 1.4rem auto 0;
+  font-weight: bold;
   line-height: 1.25;
+}
+.skill-cloud li:nth-child(1) { font-size: 1.5rem; }
+.skill-cloud li:nth-child(2) { font-size: 1.46rem; }
+.skill-cloud li:nth-child(3) { font-size: 1.42rem; }
+.skill-cloud li:nth-child(4) { font-size: 1.38rem; }
+.skill-cloud li:nth-child(5) { font-size: 1.34rem; }
+.skill-cloud li:nth-child(6) { font-size: 1.3rem; }
+.skill-cloud li:nth-child(7) { font-size: 1.26rem; }
+.skill-cloud li:nth-child(8) { font-size: 1.22rem; }
+.skill-cloud li:nth-child(3n+1) { color: var(--mint); }
+.skill-cloud li:nth-child(3n+2) { color: #a3e3ff; }
+@media (prefers-reduced-motion: no-preference) {
+  .skill-cloud li { transition: transform .2s, text-shadow .2s; }
+  .skill-cloud li:hover { transform: scale(1.06); text-shadow: 0 0 10px #78edcf77; }
 }
 .projects { padding-inline: .75rem; }
 .projects h2 { margin: 0 .45rem 1rem; }
@@ -177,8 +190,6 @@ dialog button { border: 1px solid var(--rule); background: transparent; border-r
   .profile { display: block; }
   .avatar { width: 7rem; }
   #skills { border-top: 1px solid var(--rule); padding: 1rem 0 0; }
-  .skills li { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .65rem; }
-  .skills strong { font-size: 1.1rem; margin: 0; }
   .cards { grid-template-columns: 1fr; }
   .projects h2 { margin-inline: 0; }
 }
