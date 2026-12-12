@@ -62,17 +62,36 @@ section:target h2, #contact:target .email { color: var(--mint); }
 .email { overflow-wrap: anywhere; font-size: 1.1rem; }
 #skills { padding-top: 1.35rem; }
 ul, ol { padding: 0; list-style: none; }
-.skills li { margin-top: 1rem; color: #d3dfec; }
-.skills strong {
+.skill-bars label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1.25rem;
+  font-size: 1.125rem;
+  font-weight: bold;
+}
+.skill-bars span { color: var(--mint); font-size: 1rem; }
+.skill-bars progress {
   display: block;
-  width: fit-content;
-  background: #21474e;
-  color: #c4fff0;
-  padding: .1em .5em;
-  margin-bottom: .25rem;
-  border-radius: 5px;
-  font-size: 1.24rem;
-  line-height: 1.25;
+  appearance: none;
+  width: 100%;
+  height: .6rem;
+  margin-top: .4rem;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #38546e;
+  accent-color: var(--mint);
+}
+progress::-webkit-progress-bar { background: #38546e; }
+progress::-webkit-progress-value { background: var(--mint); border-radius: 1rem; }
+progress::-moz-progress-bar { background: var(--mint); border-radius: 1rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .skill-bars progress { animation: reveal .65s ease-out; }
+  @keyframes reveal {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
 }
 .projects { padding-inline: .75rem; }
 .projects h2 { margin: 0 .45rem 1rem; }
@@ -177,8 +196,6 @@ dialog button { border: 1px solid var(--rule); background: transparent; border-r
   .profile { display: block; }
   .avatar { width: 7rem; }
   #skills { border-top: 1px solid var(--rule); padding: 1rem 0 0; }
-  .skills li { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem; margin-top: .65rem; }
-  .skills strong { font-size: 1.1rem; margin: 0; }
   .cards { grid-template-columns: 1fr; }
   .projects h2 { margin-inline: 0; }
 }
