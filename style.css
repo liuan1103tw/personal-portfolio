@@ -110,24 +110,13 @@ progress::-moz-progress-bar { background: var(--mint); border-radius: 1rem; }
   cursor: zoom-in;
 }
 .feature .media { aspect-ratio: 16 / 9; }
-.media img, .media .art {
+.media img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform .32s ease;
+  object-fit: contain;
 }
-.media img { object-fit: contain; }
 .media:hover { outline: 1px solid var(--mint); }
-.media:hover > .art { transform: scale(1.045); }
-.sample {
-  position: absolute;
-  right: .5rem;
-  bottom: .5rem;
-  padding: .1rem .45rem;
-  border-radius: 4px;
-  background: #0a172bd9;
-  font: .8125rem/1.6 "Microsoft JhengHei", sans-serif;
-}
 h3 { font-size: clamp(1.18rem, 1.4vw, 1.55rem); margin-block: .4rem .2rem; line-height: 1.35; }
 .feature h3 { font-size: clamp(1.35rem, 1.6vw, 1.8rem); }
 article p { color: #d1dce8; }
@@ -152,7 +141,7 @@ article p { color: #d1dce8; }
 .history span { display: block; color: var(--mint); font-weight: bold; }
 .sketch { margin-top: auto; border-top: 1px solid var(--rule); padding: 2.5rem 0 1rem; }
 
-/* 從核准的設計稿取各圖的顯示範圍，作品示意圖可換成 img。 */
+/* 從設計稿取出時間軸下方的鍵盤插圖。 */
 .art { display: block; background: url("assets/design-preview.png") no-repeat; }
 .avatar {
   display: block;
@@ -168,13 +157,11 @@ article p { color: #d1dce8; }
   background-position: 78.6% 78.1%;
   mix-blend-mode: lighten;
 }
-.game { aspect-ratio: 1.85; background-size: 619.3% 649%; background-position: 38.65% 77.15%; }
 dialog { width: min(90vw, 60rem); border: 1px solid var(--rule); border-radius: .8rem; background: var(--panel); }
 dialog::backdrop { background: #020810dc; }
 dialog form { text-align: right; margin-bottom: .6rem; }
 dialog button { border: 1px solid var(--rule); background: transparent; border-radius: .3rem; padding: .25rem .75rem; }
 #preview img { display: block; max-width: 100%; height: auto; max-height: 66vh; object-fit: contain; margin: auto; }
-#preview .art { width: min(100%, 118vh); margin: auto; }
 #caption { margin-top: .75rem; text-align: center; }
 @media (max-height: 680px) {
   .sidebar { position: static; }
@@ -201,5 +188,4 @@ dialog button { border: 1px solid var(--rule); background: transparent; border-r
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  .media:hover > :first-child { transform: none; }
 }
